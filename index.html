@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Р¤СЂР°Р·РѕРІС‹Рµ РіР»Р°РіРѕР»С‹ вЂ” РєР°СЂС‚РѕС‡РєРё</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f7f9fc 0%, #e6ecf3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 30px 25px 40px;
+            box-shadow: 0 20px 60px rgba(0, 10, 30, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.3s;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0b1a33;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        h1 small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #4a5b7a;
+            margin-left: auto;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            color: #2c3e5c;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 8px 16px;
+            border-radius: 40px;
+            margin-bottom: 28px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .progress-stats span {
+            font-weight: 500;
+        }
+
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 40px 25px 35px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 12px 40px rgba(0, 20, 50, 0.08);
+        }
+
+        .card.disabled {
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        .card .front {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card .front .verb {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #0a1a33;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .card .front .hint {
+            font-size: 1rem;
+            color: #6b7f9f;
+            font-weight: 400;
+            background: #f0f4fa;
+            padding: 6px 20px;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        .card .back {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .card.flipped .front {
+            display: none;
+        }
+        .card.flipped .back {
+            display: flex;
+        }
+
+        .card .back .translation {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0b1f3b;
+        }
+
+        .card .back .context {
+            font-size: 1rem;
+            color: #2c3e5c;
+            background: #f2f6fc;
+            padding: 14px 18px;
+            border-radius: 20px;
+            margin-top: 8px;
+            font-style: italic;
+            line-height: 1.5;
+            text-align: left;
+            border-left: 4px solid #3b7cff;
+        }
+
+        .card .back .context::before {
+            content: "рџ“ ";
+            font-style: normal;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .actions button {
+            background: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 1rem;
+            color: #1a2f4e;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #dce3ed;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(4px);
+            flex: 1 1 auto;
+            justify-content: center;
+        }
+
+        .actions button:hover {
+            background: white;
+            border-color: #8aa3c9;
+            box-shadow: 0 4px 14px rgba(0, 20, 50, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .actions button.primary {
+            background: #1a2f4e;
+            border-color: #1a2f4e;
+            color: white;
+        }
+
+        .actions button.primary:hover {
+            background: #0b1f3b;
+            border-color: #0b1f3b;
+        }
+
+        .actions button.danger {
+            background: #fff;
+            border-color: #e0c0c0;
+            color: #a13030;
+        }
+
+        .actions button.danger:hover {
+            background: #fff5f5;
+            border-color: #c04040;
+        }
+
+        .actions button:active {
+            transform: scale(0.96);
+        }
+
+        .bottom-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #5b6f8e;
+            padding: 0 6px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .bottom-info .counter {
+            font-weight: 500;
+        }
+
+        .bottom-info .shuffle-btn,
+        .bottom-info .reset-btn {
+            background: none;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: underline dotted;
+            font-size: 0.85rem;
+            padding: 4px 8px;
+        }
+
+        .bottom-info .shuffle-btn {
+            color: #3b7cff;
+        }
+
+        .bottom-info .shuffle-btn:hover {
+            color: #0a4bbf;
+        }
+
+        .bottom-info .reset-btn {
+            color: #b04040;
+        }
+
+        .bottom-info .reset-btn:hover {
+            color: #801010;
+        }
+
+        @media (max-width: 500px) {
+            .container { padding: 20px 15px; }
+            .card { padding: 30px 16px; min-height: 220px; }
+            .card .front .verb { font-size: 2rem; }
+            .card .back .translation { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app">
+    <h1>
+        рџ“љ Р¤СЂР°Р·РѕРІС‹Рµ РіР»Р°РіРѕР»С‹
+        <small>123 РєР°СЂС‚РѕС‡РєРё</small>
+    </h1>
+
+    <div class="progress-stats">
+        <span>рџ”№ <span id="currentIdxDisplay">1</span> / <span id="totalCount">123</span></span>
+        <span>вњ… <span id="knownCount">0</span> РёР·СѓС‡РµРЅРѕ</span>
+    </div>
+
+    <div class="card" id="card" onclick="flipCard()">
+        <div class="front">
+            <div class="verb" id="verbDisplay">be back</div>
+            <div class="hint">рџ‘† РЅР°Р¶РјРё, С‡С‚РѕР±С‹ СѓРІРёРґРµС‚СЊ РїРµСЂРµРІРѕРґ</div>
+        </div>
+        <div class="back">
+            <div class="translation" id="translationDisplay">РІРѕР·РІСЂР°С‰Р°С‚СЊСЃСЏ</div>
+            <div class="context" id="contextDisplay">I have to be back home by seven.</div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button onclick="prevCard()">в¬…пёЏ РќР°Р·Р°Рґ</button>
+        <button class="primary" onclick="markKnown()">вњ… Р—РЅР°СЋ</button>
+        <button class="danger" onclick="markUnknown()">вќЊ РќРµ Р·РЅР°СЋ</button>
+        <button onclick="nextCard()">Р’РїРµСЂС‘Рґ вћЎпёЏ</button>
+    </div>
+
+    <div class="bottom-info">
+        <span class="counter">РљР°СЂС‚РѕС‡РєР° <span id="cardNumber">1</span></span>
+        <div>
+            <button class="reset-btn" onclick="resetProgress()">в†є РЎР±СЂРѕСЃРёС‚СЊ</button>
+            <button class="shuffle-btn" onclick="shuffleCards()">рџ”„ РџРµСЂРµРјРµС€Р°С‚СЊ</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ------------------------------------------------------------
+    //  Р”РђРќРќР«Р•: 123 С„СЂР°Р·РѕРІС‹С… РіР»Р°РіРѕР»Р°
+    // ------------------------------------------------------------
+    const verbs = [
+        { verb: "be back", translation: "РІРѕР·РІСЂР°С‰Р°С‚СЊСЃСЏ", context: "I have to be back home by seven." },
+        { verb: "be out", translation: "РѕС‚СЃСѓС‚СЃС‚РІРѕРІР°С‚СЊ", context: "I came round to see you this morning but you were out." },
+        { verb: "be over", translation: "Р·Р°РєР°РЅС‡РёРІР°С‚СЊСЃСЏ", context: "I regret our time together will be over." },
+        { verb: "be up to", translation: "Р·Р°РґСѓРјР°С‚СЊ С‡С‚Рѕ-Р»РёР±Рѕ, РЅР°РјРµСЂРµРІР°С‚СЊСЃСЏ", context: "Joe, what are you up to?" },
+        { verb: "blow up", translation: "РІР·СЂС‹РІР°С‚СЊ", context: "Terrorists blew up an office building in the city." },
+        { verb: "break down", translation: "Р»РѕРјР°С‚СЊСЃСЏ", context: "My car broke down on the way to work." },
+        { verb: "break into", translation: "РІР»Р°РјС‹РІР°С‚СЊСЃСЏ", context: "Thieves broke into our office downtown and stole the computers." },
+        { verb: "break up", translation: "СЂР°Р·СЂС‹РІР°С‚СЊ РѕС‚РЅРѕС€РµРЅРёСЏ", context: "He has just broken up with his girlfriend." },
+        { verb: "bring up", translation: "РІРѕСЃРїРёС‚С‹РІР°С‚СЊ", context: "She was brought up by her grandparents." },
+        { verb: "call back", translation: "РїРµСЂРµР·РІР°РЅРёРІР°С‚СЊ", context: "I can't talk now вЂ“ I'll call you back in ten minutes." },
+        { verb: "calm down", translation: "СѓСЃРїРѕРєР°РёРІР°С‚СЊ(СЃСЏ)", context: "Calm down and tell me what's wrong." },
+        { verb: "carry on", translation: "РїСЂРѕРґРѕР»Р¶Р°С‚СЊ", context: "The doctors have warned him but he just carries on drinking." },
+        { verb: "check in", translation: "СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊСЃСЏ (РІ Р°СЌСЂРѕРїРѕСЂС‚Сѓ/РіРѕСЃС‚РёРЅРёС†Рµ)", context: "We have to check in three hours before the flight leaves." },
+        { verb: "check out", translation: "РІС‹РµР·Р¶Р°С‚СЊ РёР· РіРѕСЃС‚РёРЅРёС†С‹", context: "We checked out at 5 a.m. to catch a 7 a.m. flight." },
+        { verb: "clean up", translation: "РїСЂРёРІРѕРґРёС‚СЊ РІ РїРѕСЂСЏРґРѕРє", context: "We have to clean up before we leave." },
+        { verb: "come across", translation: "РЅР°С‚С‹РєР°С‚СЊСЃСЏ РЅР° РєРѕРіРѕ-Р»РёР±Рѕ / С‡С‚Рѕ-Р»РёР±Рѕ", context: "I came across a lovely little restaurant in the village." },
+        { verb: "come along", translation: "РёРґС‚Рё РІРјРµСЃС‚Рµ", context: "We're going to the cinema. Do you want to come along?" },
+        { verb: "come from", translation: "Р±С‹С‚СЊ СЂРѕРґРѕРј, РїСЂРѕРёСЃС…РѕРґРёС‚СЊ", context: "She comes from Poland. Milk comes from cows." },
+        { verb: "come in", translation: "РІС…РѕРґРёС‚СЊ, Р·Р°С…РѕРґРёС‚СЊ", context: "Do you want to come in for a cup of tea?" },
+        { verb: "come over", translation: "РїСЂРёС…РѕРґРёС‚СЊ, РїСЂРёРµР·Р¶Р°С‚СЊ", context: "Are your family coming over from Greece for the wedding?" },
+        { verb: "count on", translation: "СЂР°СЃСЃС‡РёС‚С‹РІР°С‚СЊ, РїРѕР»Р°РіР°С‚СЊСЃСЏ", context: "I can always count on my parents to help me." },
+        { verb: "cut off", translation: "РѕС‚СЂРµР·Р°С‚СЊ, СЂР°Р·СЉРµРґРёРЅСЏС‚СЊ", context: "She lives abroad and feels very cut off from her family." },
+        { verb: "end up", translation: "Р·Р°РєР°РЅС‡РёРІР°С‚СЊ", context: "He always ends up doing what Alan wants to do." },
+        { verb: "fall down", translation: "РїР°РґР°С‚СЊ, СѓРїР°СЃС‚СЊ", context: "He stumbled and fell down." },
+        { verb: "figure out", translation: "РїРѕРЅРёРјР°С‚СЊ", context: "I never could figure out what she saw in him." },
+        { verb: "fill in", translation: "Р·Р°РїРѕР»РЅСЏС‚СЊ (Р°РЅРєРµС‚Сѓ)", context: "I had to fill in this really complicated form." },
+        { verb: "find out", translation: "РІС‹СЏСЃРЅСЏС‚СЊ, РѕР±РЅР°СЂСѓР¶РёРІР°С‚СЊ", context: "Peter was shocked when he found out what we had done." },
+        { verb: "get around", translation: "РѕР±С…РѕРґРёС‚СЊ, РїСЂРµРѕРґРѕР»РµРІР°С‚СЊ", context: "Our lawyer found a way of getting around the adoption laws." },
+        { verb: "get away", translation: "СЃРїР°СЃР°С‚СЊСЃСЏ, РёР·Р±РµРіР°С‚СЊ", context: "We walked to the next beach to get away from the crowds." },
+        { verb: "get back", translation: "РІРѕР·РІСЂР°С‰Р°С‚СЊСЃСЏ", context: "By the time we got back to the hotel, Lydia had already left." },
+        { verb: "get off", translation: "РІС‹С…РѕРґРёС‚СЊ (РёР· С‚СЂР°РЅСЃРїРѕСЂС‚Р°)", context: "We should get off at the next stop." },
+        { verb: "get on", translation: "Р»Р°РґРёС‚СЊ, Р±С‹С‚СЊ РІ С…РѕСЂРѕС€РёС… РѕС‚РЅРѕС€РµРЅРёСЏС…", context: "I never knew that Karen didn't get on with Sue." },
+        { verb: "get out", translation: "РІС‹С…РѕРґРёС‚СЊ, РІС‹СЃР°Р¶РёРІР°С‚СЊСЃСЏ", context: "I'll get out when you stop at the traffic lights." },
+        { verb: "get over", translation: "РѕРїСЂР°РІРёС‚СЊСЃСЏ, РїРµСЂРµР¶РёС‚СЊ", context: "It took her months to get over the shock of Richard leaving." },
+        { verb: "get up", translation: "РІСЃС‚Р°РІР°С‚СЊ, Р±СѓРґРёС‚СЊ", context: "I had to get up at five o'clock this morning." },
+        { verb: "give back", translation: "РІРѕР·РІСЂР°С‰Р°С‚СЊ, РѕС‚РґР°РІР°С‚СЊ", context: "Has she given you those books back yet?" },
+        { verb: "give up", translation: "СЃРґР°РІР°С‚СЊСЃСЏ", context: "Do you give up?" },
+        { verb: "go away", translation: "СѓС…РѕРґРёС‚СЊ, РёСЃС‡РµР·Р°С‚СЊ", context: "They are going away for a few weeks in the summer." },
+        { verb: "go back", translation: "РІРѕР·РІСЂР°С‰Р°С‚СЊСЃСЏ", context: "When are you going back to London?" },
+        { verb: "go on", translation: "РїСЂРѕРґРѕР»Р¶Р°С‚СЊ(СЃСЏ)", context: "The film seemed to go on forever." },
+        { verb: "go out", translation: "РІС‹С…РѕРґРёС‚СЊ РёР· РґРѕРјР° (СЂР°Р·РІР»РµРєР°С‚СЊСЃСЏ)", context: "Are you going out tonight?" },
+        { verb: "go over", translation: "РїРѕРІС‚РѕСЂСЏС‚СЊ С‡С‚Рѕ-Р»РёР±Рѕ", context: "Let's go over the plan one more time." },
+        { verb: "go through", translation: "РїРµСЂРµР¶РёРІР°С‚СЊ, РёСЃРїС‹С‚С‹РІР°С‚СЊ С‚СЂСѓРґРЅРѕСЃС‚Рё", context: "She is going through a difficult time with her job." },
+        { verb: "grow up", translation: "РІС‹СЂР°СЃС‚Р°С‚СЊ, СЃС‚Р°РЅРѕРІРёС‚СЊСЃСЏ РІР·СЂРѕСЃР»С‹Рј", context: "She grew up in New York." },
+        { verb: "hang up", translation: "РІРµС€Р°С‚СЊ С‚СЂСѓР±РєСѓ", context: "He started shouting so I hung up." },
+        { verb: "hold on", translation: "Р¶РґР°С‚СЊ / РґРµСЂР¶Р°С‚СЊСЃСЏ", context: "Hold on! I'll just check my diary." },
+        { verb: "hold out", translation: "РїСЂРѕС‚СЏРіРёРІР°С‚СЊ", context: "She held out her glass for some more wine." },
+        { verb: "hurry up", translation: "РїРѕС‚РѕСЂРѕРїРёС‚СЊСЃСЏ", context: "Hurry up! We're going to be late." },
+        { verb: "keep up", translation: "РЅРµ РѕС‚СЃС‚Р°РІР°С‚СЊ", context: "She was walking so fast I couldn't keep up with her." },
+        { verb: "let in", translation: "РІРїСѓСЃРєР°С‚СЊ РєРѕРіРѕ-С‚Рѕ", context: "Could you go down and let Darren in?" },
+        { verb: "let out", translation: "РІС‹РїСѓСЃРєР°С‚СЊ РєРѕРіРѕ-С‚Рѕ/С‡С‚Рѕ-С‚Рѕ", context: "I heard a voice from the cupboard shouting 'Let me out!'" },
+        { verb: "lie down", translation: "Р»РѕР¶РёС‚СЊСЃСЏ", context: "I'm not feeling well вЂ“ I'm going to lie down." },
+        { verb: "look after", translation: "РїСЂРёСЃРјР°С‚СЂРёРІР°С‚СЊ", context: "Could you look after the children while I'm out?" },
+        { verb: "look down on", translation: "СЃРјРѕС‚СЂРµС‚СЊ СЃРІС‹СЃРѕРєР°", context: "She thinks they look down on her because she doesn't have a job." },
+        { verb: "look for", translation: "РёСЃРєР°С‚СЊ", context: "I am looking for something, but I do not know what it is." },
+        { verb: "look forward to", translation: "Р¶РґР°С‚СЊ СЃ РЅРµС‚РµСЂРїРµРЅРёРµРј", context: "I'm really looking forward to seeing him." },
+        { verb: "look out", translation: "РІС‹СЃРјР°С‚СЂРёРІР°С‚СЊ РєРѕРіРѕ-Р»РёР±Рѕ / С‡С‚Рѕ-Р»РёР±Рѕ", context: "Look out for Anna while you're there." },
+        { verb: "look over", translation: "Р±С‹СЃС‚СЂРѕ РїСЂРѕСЃРјР°С‚СЂРёРІР°С‚СЊ", context: "I am just looking over what you have written." },
+        { verb: "make up", translation: "РјРёСЂРёС‚СЊСЃСЏ", context: "Have you made up with Daryl yet?" },
+        { verb: "move in", translation: "РІСЉРµР·Р¶Р°С‚СЊ, СЃРµР»РёС‚СЊСЃСЏ", context: "She has just moved in with her boyfriend." },
+        { verb: "pass out", translation: "С‚РµСЂСЏС‚СЊ СЃРѕР·РЅР°РЅРёРµ", context: "I don't remember any more because I passed out at that point." },
+        { verb: "pick up", translation: "Р±СЂР°С‚СЊ, Р·Р°Р±РёСЂР°С‚СЊ, РїРѕРґРЅРёРјР°С‚СЊ", context: "Can you pick me up from the airport?" },
+        { verb: "point out", translation: "СѓРєР°Р·С‹РІР°С‚СЊ, РѕР±СЂР°С‰Р°С‚СЊ РІРЅРёРјР°РЅРёРµ", context: "I didn't think about it until you pointed it out." },
+        { verb: "put off", translation: "РѕС‚РєР»Р°РґС‹РІР°С‚СЊ", context: "I can't put it off any longer." },
+        { verb: "pull on", translation: "РЅР°С‚СЏРіРёРІР°С‚СЊ (РѕРґРµР¶РґСѓ)", context: "I pulled on my jeans and ran downstairs." },
+        { verb: "put on", translation: "РЅР°РґРµРІР°С‚СЊ", context: "You'd better put your coat on, it's cold outside." },
+        { verb: "put up with", translation: "С‚РµСЂРїРµС‚СЊ", context: "He's so rude, I don't know how you put up with him." },
+        { verb: "run away", translation: "СЃР±РµРіР°С‚СЊ", context: "He ran away from home when he was only twelve." },
+        { verb: "run into", translation: "СЃР»СѓС‡Р°Р№РЅРѕ РІСЃС‚СЂРµС‚РёС‚СЊ", context: "I ran into Emma on my way home." },
+        { verb: "run off", translation: "СѓР±РµРіР°С‚СЊ, СѓРґРёСЂР°С‚СЊ", context: "He ran off with all my money." },
+        { verb: "run out of", translation: "РєРѕРЅС‡Р°С‚СЊСЃСЏ", context: "I have run out of patience!" },
+        { verb: "see off", translation: "РїСЂРѕРІРѕР¶Р°С‚СЊ РєРѕРіРѕ-Р»РёР±Рѕ", context: "My parents came to the airport to see me off." },
+        { verb: "set down", translation: "РІС‹СЃР°Р¶РёРІР°С‚СЊ", context: "Hired vehicles set down their passengers." },
+        { verb: "settle down", translation: "РѕСЃРµСЃС‚СЊ, РѕР±Р·Р°РІРµСЃС‚РёСЃСЊ СЃРµРјСЊРµР№", context: "Do you think he'll ever settle down and have a family?" },
+        { verb: "set up", translation: "РѕСЃРЅРѕРІС‹РІР°С‚СЊ, СѓС‡СЂРµР¶РґР°С‚СЊ", context: "A committee has been set up to investigate the problem." },
+        { verb: "show up", translation: "РїРѕСЏРІР»СЏС‚СЊСЃСЏ, РїСЂРёС…РѕРґРёС‚СЊ", context: "I waited for nearly half an hour, but he didn't show up." },
+        { verb: "shut up", translation: "Р·Р°РјРѕР»С‡Р°С‚СЊ", context: "Just shut up and get on with your work!" },
+        { verb: "shut down", translation: "Р·Р°РєСЂС‹РІР°С‚СЊСЃСЏ, Р±Р»РѕРєРёСЂРѕРІР°С‚СЊ", context: "Many factories have been forced to shut down." },
+        { verb: "sit down", translation: "СЃР°РґРёС‚СЊСЃСЏ", context: "She sat down on the grass." },
+        { verb: "sit up", translation: "РїСЂРёРїРѕРґРЅРёРјР°С‚СЊСЃСЏ", context: "I sat up and opened my eyes." },
+        { verb: "speak up", translation: "РІС‹СЃРєР°Р·С‹РІР°С‚СЊ СЃРІРѕСЋ С‚РѕС‡РєСѓ Р·СЂРµРЅРёСЏ", context: "It's time someone spoke up about it." },
+        { verb: "split up", translation: "СЂР°СЃСЃС‚Р°РІР°С‚СЊСЃСЏ, СЂР°СЃС…РѕРґРёС‚СЊСЃСЏ", context: "She split up with her boyfriend." },
+        { verb: "spread out", translation: "СЂР°СЃСЃСЂРµРґРѕС‚РѕС‡РёРІР°С‚СЊСЃСЏ", context: "They spread out to search the whole area." },
+        { verb: "stand out", translation: "РІС‹РґРµР»СЏС‚СЊСЃСЏ", context: "The bright blue letters really stand out on the page." },
+        { verb: "stand up", translation: "РІСЃС‚Р°РІР°С‚СЊ", context: "I get dizzy if I stand up too quickly." },
+        { verb: "switch on", translation: "РІРєР»СЋС‡Р°С‚СЊ", context: "Switch on the video camera, please." },
+        { verb: "switch off", translation: "РІС‹РєР»СЋС‡Р°С‚СЊ", context: "Mobiles must remain switched off throughout the flight." },
+        { verb: "take away", translation: "Р·Р°Р±РёСЂР°С‚СЊ, РѕС‚РЅРёРјР°С‚СЊ", context: "The waitress took our plates away." },
+        { verb: "take off", translation: "РІР·Р»РµС‚Р°С‚СЊ", context: "The plane took off at 8.30 a.m." },
+        { verb: "think over", translation: "РѕР±РґСѓРјС‹РІР°С‚СЊ С‡С‚Рѕ-Р»РёР±Рѕ", context: "I'll think it over and give you an answer next week." },
+        { verb: "try on", translation: "РїСЂРёРјРµСЂСЏС‚СЊ", context: "Could I try this dress on, please?" },
+        { verb: "turn around", translation: "РѕР±РѕСЂР°С‡РёРІР°С‚СЊСЃСЏ", context: "He wouldn't turn around." },
+        { verb: "turn away", translation: "РѕС‚РІРѕСЂР°С‡РёРІР°С‚СЊСЃСЏ", context: "It is impossible to turn away." },
+        { verb: "turn into", translation: "РїСЂРµРІСЂР°С‰Р°С‚СЊСЃСЏ РІ", context: "There are plans to turn his latest book into a film." },
+        { verb: "turn on", translation: "РІРєР»СЋС‡Р°С‚СЊ", context: "Ben turned the TV on." },
+        { verb: "turn off", translation: "РІС‹РєР»СЋС‡Р°С‚СЊ", context: "How do you turn the computer off?" },
+        { verb: "turn over", translation: "РїРµСЂРµРІРѕСЂР°С‡РёРІР°С‚СЊ(СЃСЏ)", context: "She turned the page over." },
+        { verb: "turn up", translation: "РїРѕСЏРІР»СЏС‚СЊСЃСЏ, РїСЂРёС…РѕРґРёС‚СЊ", context: "Fred turned up late again." },
+        { verb: "wake up", translation: "РїСЂРѕСЃС‹РїР°С‚СЊСЃСЏ, Р±СѓРґРёС‚СЊ", context: "You woke me up making so much noise." },
+        { verb: "walk in", translation: "РІС…РѕРґРёС‚СЊ Р±РµР· СЂР°Р·СЂРµС€РµРЅРёСЏ", context: "She walked in on me when I was getting undressed." },
+        { verb: "walk away", translation: "СѓС…РѕРґРёС‚СЊ", context: "She walked away from the accident without a scratch." },
+        { verb: "wash up", translation: "РјС‹С‚СЊ РїРѕСЃСѓРґСѓ", context: "He washed up his mug and put it back on the shelf." },
+        { verb: "watch out", translation: "РѕСЃС‚РµСЂРµРіР°С‚СЊСЃСЏ", context: "Watch out! There's a car coming!" },
+        { verb: "work out", translation: "Р·Р°РЅРёРјР°С‚СЊСЃСЏ СЃРїРѕСЂС‚РѕРј, С‚СЂРµРЅРёСЂРѕРІР°С‚СЊСЃСЏ", context: "Ann works out in the gym two or three times a week." },
+        { verb: "write down", translation: "Р·Р°РїРёСЃС‹РІР°С‚СЊ", context: "Did you write Jack's phone number down?" },
+
+        // Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹Рµ РїРѕРїСѓР»СЏСЂРЅС‹Рµ РіР»Р°РіРѕР»С‹ (РёР· Р•Р“Р­)
+        { verb: "cut down", translation: "СЃРѕРєСЂР°С‰Р°С‚СЊ, СѓСЂРµР·Р°С‚СЊ", context: "We need to cut down on sugar." },
+        { verb: "bring about", translation: "РІС‹Р·С‹РІР°С‚СЊ, РїСЂРёРІРѕРґРёС‚СЊ Рє", context: "The reforms brought about significant changes." },
+        { verb: "carry out", translation: "РІС‹РїРѕР»РЅСЏС‚СЊ, РїСЂРѕРІРѕРґРёС‚СЊ", context: "The experiment was carried out successfully." },
+        { verb: "come up with", translation: "РїСЂРёРґСѓРјР°С‚СЊ", context: "She came up with a brilliant idea." },
+        { verb: "deal with", translation: "РёРјРµС‚СЊ РґРµР»Рѕ СЃ, СЃРїСЂР°РІР»СЏС‚СЊСЃСЏ", context: "How do you deal with stress?" },
+        { verb: "fall through", translation: "РїСЂРѕРІР°Р»РёС‚СЊСЃСЏ (Рѕ РїР»Р°РЅРµ)", context: "Our holiday plans fell through at the last minute." },
+        { verb: "get along with", translation: "Р»Р°РґРёС‚СЊ СЃ РєРµРј-Р»РёР±Рѕ", context: "Do you get along with your classmates?" },
+        { verb: "give in", translation: "СѓСЃС‚СѓРїР°С‚СЊ, СЃРґР°РІР°С‚СЊСЃСЏ", context: "Don't give in to pressure." },
+        { verb: "hand in", translation: "СЃРґР°РІР°С‚СЊ (СЂР°Р±РѕС‚Сѓ)", context: "I have to hand in my essay tomorrow." },
+        { verb: "hold back", translation: "СЃРґРµСЂР¶РёРІР°С‚СЊ, СѓРґРµСЂР¶РёРІР°С‚СЊ", context: "She couldn't hold back her tears." },
+        { verb: "look up", translation: "РёСЃРєР°С‚СЊ (РёРЅС„РѕСЂРјР°С†РёСЋ)", context: "You can look up the word in a dictionary." },
+        { verb: "make up for", translation: "РєРѕРјРїРµРЅСЃРёСЂРѕРІР°С‚СЊ", context: "He tried to make up for lost time." },
+        { verb: "put out", translation: "С‚СѓС€РёС‚СЊ (РѕРіРѕРЅСЊ)", context: "The fire was put out after two hours." },
+        { verb: "run over", translation: "РїРµСЂРµРµС…Р°С‚СЊ, Р·Р°РґР°РІРёС‚СЊ", context: "The car ran over a dog." },
+        { verb: "set out", translation: "РѕС‚РїСЂР°РІР»СЏС‚СЊСЃСЏ; РёР·Р»Р°РіР°С‚СЊ", context: "They set out on a journey across Europe." },
+        { verb: "take after", translation: "Р±С‹С‚СЊ РїРѕС…РѕР¶РёРј РЅР° (СЂРѕРґРёС‚РµР»СЏ)", context: "She takes after her mother." },
+        { verb: "turn down", translation: "РѕС‚РєР»РѕРЅСЏС‚СЊ (РїСЂРµРґР»РѕР¶РµРЅРёРµ)", context: "He turned down the job offer." },
+        { verb: "wear out", translation: "РёР·РЅР°С€РёРІР°С‚СЊСЃСЏ; СѓС‚РѕРјР»СЏС‚СЊ", context: "These shoes are worn out." }
+    ];
+
+    // ------------------------------------------------------------
+    //  Р›РћР“РРљРђ РџР РР›РћР–Р•РќРРЇ
+    // ------------------------------------------------------------
+    let currentPool = verbs.map((v, i) => ({ ...v, id: i }));
+    let currentIndex = 0;
+    let knownGlobal = new Set();
+    let unknownThisRound = [];
+    let isFlipped = false;
+
+    const cardElement = document.getElementById('card');
+    const verbDisplay = document.getElementById('verbDisplay');
+    const translationDisplay = document.getElementById('translationDisplay');
+    const contextDisplay = document.getElementById('contextDisplay');
+    const currentIdxDisplay = document.getElementById('currentIdxDisplay');
+    const totalCount = document.getElementById('totalCount');
+    const knownCountDisplay = document.getElementById('knownCount');
+    const cardNumberDisplay = document.getElementById('cardNumber');
+
+    function updateStats() {
+        totalCount.textContent = verbs.length;
+        knownCountDisplay.textContent = knownGlobal.size;
+        if (currentPool.length > 0) {
+            currentIdxDisplay.textContent = currentIndex + 1;
+            cardNumberDisplay.textContent = currentIndex + 1;
+        } else {
+            currentIdxDisplay.textContent = '0';
+            cardNumberDisplay.textContent = 'вЂ”';
+        }
+    }
+
+    function renderCard(index) {
+        if (currentPool.length === 0) {
+            // Р’СЃРµ РІС‹СѓС‡РµРЅРѕ
+            verbDisplay.textContent = 'рџЋ‰';
+            translationDisplay.textContent = 'Р’СЃРµ РіР»Р°РіРѕР»С‹ РёР·СѓС‡РµРЅС‹!';
+            contextDisplay.textContent = 'РћС‚Р»РёС‡РЅР°СЏ СЂР°Р±РѕС‚Р°!';
+            cardElement.classList.add('disabled');
+            cardElement.onclick = null;
+            if (isFlipped) {
+                cardElement.classList.remove('flipped');
+                isFlipped = false;
+            }
+            updateStats();
+            return;
+        }
+
+        cardElement.classList.remove('disabled');
+        cardElement.onclick = flipCard;
+        const item = currentPool[index];
+        verbDisplay.textContent = item.verb;
+        translationDisplay.textContent = item.translation;
+        contextDisplay.textContent = item.context;
+        updateStats();
+
+        if (isFlipped) {
+            cardElement.classList.remove('flipped');
+            isFlipped = false;
+        }
+    }
+
+    function flipCard() {
+        if (currentPool.length === 0) return;
+        cardElement.classList.toggle('flipped');
+        isFlipped = !isFlipped;
+    }
+
+    function nextCard() {
+        if (currentPool.length === 0) return;
+        if (currentIndex < currentPool.length - 1) {
+            currentIndex++;
+        } else {
+            currentIndex = 0;
+        }
+        renderCard(currentIndex);
+    }
+
+    function prevCard() {
+        if (currentPool.length === 0) return;
+        if (currentIndex > 0) {
+            currentIndex--;
+        } else {
+            currentIndex = currentPool.length - 1;
+        }
+        renderCard(currentIndex);
+    }
+
+    function endOfRound() {
+        if (unknownThisRound.length > 0) {
+            currentPool = [...unknownThisRound];
+            unknownThisRound = [];
+            currentIndex = 0;
+            renderCard(currentIndex);
+        } else {
+            currentPool = [];
+            renderCard(0);
+        }
+    }
+
+    function markKnown() {
+        if (currentPool.length === 0) return;
+        const item = currentPool[currentIndex];
+        knownGlobal.add(item.id);
+        // РЈРґР°Р»СЏРµРј РёР· С‚РµРєСѓС‰РµРіРѕ РїСѓР»Р°
+        currentPool.splice(currentIndex, 1);
+
+        if (currentPool.length === 0) {
+            endOfRound();
+        } else {
+            if (currentIndex >= currentPool.length) {
+                currentIndex = currentPool.length - 1;
+            }
+            renderCard(currentIndex);
+        }
+    }
+
+    function markUnknown() {
+        if (currentPool.length === 0) return;
+        const item = currentPool[currentIndex];
+        unknownThisRound.push(item);
+        currentIndex++;
+
+        if (currentIndex >= currentPool.length) {
+            endOfRound();
+        } else {
+            renderCard(currentIndex);
+        }
+    }
+
+    function resetProgress() {
+        currentPool = verbs.map((v, i) => ({ ...v, id: i }));
+        knownGlobal.clear();
+        unknownThisRound = [];
+        currentIndex = 0;
+        isFlipped = false;
+        renderCard(currentIndex);
+    }
+
+    function shuffleCards() {
+        // РџРµСЂРµРјРµС€РёРІР°РµРј Рё РЅР°С‡РёРЅР°РµРј Р·Р°РЅРѕРІРѕ
+        let newPool = verbs.map((v, i) => ({ ...v, id: i }));
+        for (let i = newPool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [newPool[i], newPool[j]] = [newPool[j], newPool[i]];
+        }
+        currentPool = newPool;
+        knownGlobal.clear();
+        unknownThisRound = [];
+        currentIndex = 0;
+        isFlipped = false;
+        renderCard(currentIndex);
+    }
+
+    // РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ
+    renderCard(0);
+
+    // РЈРїСЂР°РІР»РµРЅРёРµ СЃ РєР»Р°РІРёР°С‚СѓСЂС‹
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            nextCard();
+        } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            prevCard();
+        } else if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            flipCard();
+        } else if (e.key === 'k' || e.key === 'K') {
+            e.preventDefault();
+            markKnown();
+        } else if (e.key === 'u' || e.key === 'U') {
+            e.preventDefault();
+            markUnknown();
+        }
+    });
+
+    console.log('РЈРїСЂР°РІР»РµРЅРёРµ: в†ђ/в†’ РїРµСЂРµРєР»СЋС‡РµРЅРёРµ, РџСЂРѕР±РµР»/Enter вЂ“ РїРµСЂРµРІРµСЂРЅСѓС‚СЊ, K вЂ“ Р·РЅР°СЋ, U вЂ“ РЅРµ Р·РЅР°СЋ');
+</script>
+
+</body>
+</html>
